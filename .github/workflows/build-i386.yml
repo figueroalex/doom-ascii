@@ -14,13 +14,13 @@ jobs:
           docker run --rm --platform linux/386 -v "$PWD:/work" -w /work i386/alpine:latest sh -c '
             apk add --no-cache build-base &&
             make CC="gcc -static" &&
-            ls -lh _/game/doom_ascii
+            ls -lh game/doom-ascii
           '
 
       - name: Verify 32-bit static ELF binary
-        run: file _/game/doom_ascii
+        run: file game/doom-ascii
 
       - uses: actions/upload-artifact@v4
         with:
           name: doom-ascii-i386-static
-          path: _/game/doom_ascii
+          path: game/doom-ascii
